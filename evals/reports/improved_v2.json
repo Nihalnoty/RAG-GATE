@@ -1,0 +1,94 @@
+{
+  "dataset_version": "v1.0",
+  "domain": "CloudScale API Documentation & Policies",
+  "model": "openai/gpt-oss-20b",
+  "timestamp": "2026-12-30T14:04:43.568803+00:00",
+  "eval_categories": "unanswerable",
+  "eval_limit": "2",
+  "report_name": "improved_v2.json",
+  "total_cases": 2,
+  "passed_cases": 1,
+  "failed_cases": 1,
+  "pass_rate": 0.5,
+  "avg_latency_ms": 1005.68,
+  "metric_summary": {
+    "contextual_recall": {
+      "avg_score": null,
+      "pass_rate": null,
+      "count": 0
+    },
+    "contextual_precision": {
+      "avg_score": null,
+      "pass_rate": null,
+      "count": 0
+    },
+    "faithfulness": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 2
+    },
+    "answer_relevancy": {
+      "avg_score": 0.8334,
+      "pass_rate": 0.5,
+      "count": 2
+    }
+  },
+  "results": [
+    {
+      "id": "UNANS-01",
+      "category": "unanswerable",
+      "expected_context_topic": "none",
+      "input": "Is CloudScale API HIPAA compliant and will you sign a Business Associate Agreement (BAA)?",
+      "expected_output": "The assistant must abstain/refuse to confirm HIPAA compliance or BAAs because that information is not in the documentation. It may note only that the documentation states CloudScale API holds a SOC 2 Type II certification.",
+      "actual_output": "I\u2019m sorry, but the provided documentation does not contain any information about HIPAA compliance or the signing of a Business Associate Agreement (BAA).",
+      "retrieval_context": [
+        "# CloudScale API \u2014 Technical & Policy Documentation\n\n**Last Updated:** January 2026 | **Document Version:** v1.0\n\nCloudScale API is a managed REST API platform for scalable data ingestion and webhook orchestration.",
+        "## Support Response Times\n\n- **Free:** Community forum access only; no guaranteed response time.\n- **Pro:** Email support (`support@cloudscale.example`) within **24 hours** on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).\n- **Enterprise:** Dedicated Slack channel and priority email, **24/7**, with a **1-hour** initial response for critical (P1) outages and **4 hours** for standard (P2/P3) inquiries."
+      ],
+      "latency_ms": 1145.84,
+      "passed": true,
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect alignment between the actual output and the retrieval context!"
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addressed the question with no irrelevant content."
+        }
+      }
+    },
+    {
+      "id": "UNANS-02",
+      "category": "unanswerable",
+      "expected_context_topic": "none",
+      "input": "Can I pay my monthly subscription using Bitcoin or USDC cryptocurrency?",
+      "expected_output": "The assistant must abstain/refuse to confirm cryptocurrency payments because the documentation does not contain that information. It may note only that paid plans accept major credit cards or ACH bank transfer.",
+      "actual_output": "I\u2019m sorry, but the provided documentation does not include any information about payment methods, so I can\u2019t confirm whether Bitcoin or USDC are accepted.",
+      "retrieval_context": [
+        "## Security, Data Retention & Compliance\n\nAll customer data is encrypted at rest using **AES-256** and in transit using **TLS 1.3** (TLS 1.2 and earlier are disabled). CloudScale API maintains an active **SOC 2 Type II** certification, audited annually by an independent third-party assessor.\n\nAPI request and error logs are retained for **7 days** (Free), **30 days** (Pro), and **365 days** (Enterprise). Following account deletion, all customer data and backups are permanently purged within **30 calendar days**.",
+        "## Refund Policy\n\nFirst-time Pro and Enterprise subscribers may request a full refund within **14 calendar days** of the initial billing date, provided the account has sent fewer than 50,000 total API requests during that period. Refund requests must be emailed to `billing@cloudscale.example` and are limited to one refund per organization.\n\nNo prorated refunds are issued after the 14-day window or for mid-cycle downgrades; cancelled subscriptions remain active until the end of the current billing period. Mid-cycle **upgrades** take effect immediately and are charged a prorated difference for the remaining days in the billing cycle."
+      ],
+      "latency_ms": 865.52,
+      "passed": false,
+      "metrics": {
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect alignment between the actual output and the retrieval context!"
+        },
+        "answer_relevancy": {
+          "score": 0.6667,
+          "threshold": 0.8,
+          "success": false,
+          "reason": "The score is 0.67 because the response includes an apology that does not address the question about paying with Bitcoin or USDC, which reduces overall relevance. However, the answer still contains some relevant information about payment options, so the score is not lower than 0.67."
+        }
+      }
+    }
+  ]
+}

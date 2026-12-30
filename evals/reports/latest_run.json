@@ -1,0 +1,236 @@
+{
+  "dataset_version": "v1.0",
+  "domain": "CloudScale API Documentation & Policies",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-12-30T12:02:10.890400+00:00",
+  "eval_limit": "5",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "failed_cases": 0,
+  "pass_rate": 1.0,
+  "avg_latency_ms": 5767.78,
+  "metric_summary": {
+    "contextual_recall": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 5
+    },
+    "contextual_precision": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 5
+    },
+    "faithfulness": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 5
+    },
+    "answer_relevancy": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 5
+    }
+  },
+  "results": [
+    {
+      "id": "STD-01",
+      "category": "standard",
+      "expected_context_topic": "pricing_tiers",
+      "input": "How much does the Pro plan cost per month?",
+      "expected_output": "The Pro plan costs $49/month.",
+      "actual_output": "The Pro plan costs **$49 per month**.",
+      "retrieval_context": [
+        "## Pricing Tiers\n\n- **Free:** $0/month, up to 60 requests/min, and 1 active API key.\n- **Pro:** $49/month, up to 600 requests/min, and 10 active API keys.\n- **Enterprise:** $499/month, up to 5,000 requests/min, and unlimited active API keys.\n\nAll paid plans are billed monthly in USD via major credit card or ACH bank transfer. Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response.",
+        "## Refund Policy\n\nFirst-time Pro and Enterprise subscribers may request a full refund within **14 calendar days** of the initial billing date, provided the account has sent fewer than 50,000 total API requests during that period. Refund requests must be emailed to `billing@cloudscale.example` and are limited to one refund per organization.\n\nNo prorated refunds are issued after the 14-day window or for mid-cycle downgrades; cancelled subscriptions remain active until the end of the current billing period. Mid-cycle **upgrades** take effect immediately and are charged a prorated difference for the remaining days in the billing cycle."
+      ],
+      "latency_ms": 982.92,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence 1 directly matches node 1 in the retrieval context, confirming a perfect attribution."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the relevant node (rank 1) contains \"The first document lists the Pro plan price as **Pro:** $49/month\" which directly answers the cost, while the irrelevant node (rank 2) only mentions \"refund policy\" and does not address the price, so the ranking is perfect."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect faithfulness to the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the answer directly addressed the cost question with no irrelevant content, earning a perfect relevancy rating."
+        }
+      }
+    },
+    {
+      "id": "STD-02",
+      "category": "standard",
+      "expected_context_topic": "pricing_tiers",
+      "input": "What is the rate limit on the Enterprise tier?",
+      "expected_output": "The Enterprise tier supports up to 5,000 requests/min.",
+      "actual_output": "The Enterprise tier allows **up to\u202f5,000 requests per minute**.",
+      "retrieval_context": [
+        "## Pricing Tiers\n\n- **Free:** $0/month, up to 60 requests/min, and 1 active API key.\n- **Pro:** $49/month, up to 600 requests/min, and 10 active API keys.\n- **Enterprise:** $499/month, up to 5,000 requests/min, and unlimited active API keys.\n\nAll paid plans are billed monthly in USD via major credit card or ACH bank transfer. Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response.",
+        "## Support Response Times\n\n- **Free:** Community forum access only; no guaranteed response time.\n- **Pro:** Email support (`support@cloudscale.example`) within **24 hours** on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).\n- **Enterprise:** Dedicated Slack channel and priority email, **24/7**, with a **1-hour** initial response for critical (P1) outages and **4 hours** for standard (P2/P3) inquiries."
+      ],
+      "latency_ms": 6885.82,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence 1 directly aligns with node 1 in the retrieval context, which explicitly states the Enterprise tier supports up to 5,000 requests/min."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank\u202f1) directly answers the rate\u2011limit question \u2013 \u201cup to 5,000 requests/min,\u201d \u2013 while the second node (rank\u202f2) is irrelevant, only discussing support response times and not mentioning request limits."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating the actual output fully aligns with the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the answer was completely on\u2011topic with no irrelevant statements."
+        }
+      }
+    },
+    {
+      "id": "STD-03",
+      "category": "standard",
+      "expected_context_topic": "pricing_tiers",
+      "input": "What HTTP status code does CloudScale API return when a request exceeds a tier's rate limit?",
+      "expected_output": "It returns an HTTP 429 Too Many Requests response.",
+      "actual_output": "When a request exceeds the rate limit for your pricing tier, CloudScale API responds with **HTTP\u202f429\u202fToo\u202fMany\u202fRequests**.",
+      "retrieval_context": [
+        "## Pricing Tiers\n\n- **Free:** $0/month, up to 60 requests/min, and 1 active API key.\n- **Pro:** $49/month, up to 600 requests/min, and 10 active API keys.\n- **Enterprise:** $499/month, up to 5,000 requests/min, and unlimited active API keys.\n\nAll paid plans are billed monthly in USD via major credit card or ACH bank transfer. Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response.",
+        "# CloudScale API \u2014 Technical & Policy Documentation\n\n**Last Updated:** January 2026 | **Document Version:** v1.0\n\nCloudScale API is a managed REST API platform for scalable data ingestion and webhook orchestration."
+      ],
+      "latency_ms": 6915.59,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence 1 aligns directly with node 1 in the retrieval context, confirming the expected output."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the quoted reason \"Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response,\" which directly answers the query, while the second node (rank 2) is irrelevant, only providing a title and metadata and not mentioning rate limits or status codes, so the relevant node is correctly ranked above the irrelevant one."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect alignment with the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the response was completely on\u2011topic and contained no irrelevant statements, perfectly addressing the question."
+        }
+      }
+    },
+    {
+      "id": "STD-04",
+      "category": "standard",
+      "expected_context_topic": "pricing_tiers",
+      "input": "How many active API keys are included in the Free tier?",
+      "expected_output": "The Free tier includes 1 active API key.",
+      "actual_output": "The Free tier includes **1 active API key**.",
+      "retrieval_context": [
+        "## Pricing Tiers\n\n- **Free:** $0/month, up to 60 requests/min, and 1 active API key.\n- **Pro:** $49/month, up to 600 requests/min, and 10 active API keys.\n- **Enterprise:** $499/month, up to 5,000 requests/min, and unlimited active API keys.\n\nAll paid plans are billed monthly in USD via major credit card or ACH bank transfer. Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response.",
+        "# CloudScale API \u2014 Technical & Policy Documentation\n\n**Last Updated:** January 2026 | **Document Version:** v1.0\n\nCloudScale API is a managed REST API platform for scalable data ingestion and webhook orchestration."
+      ],
+      "latency_ms": 7045.05,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence 1 is directly supported by node 1 in the retrieval context."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank\u202f1) directly answers the query \u2013 it states \"Free: $0/month, ... and 1 active API key\" \u2013 while the second node (rank\u202f2) is irrelevant, merely a header that \"does not mention the number of active API keys in any tier\". The relevant node is correctly ranked above the irrelevant one, yielding a perfect score."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect faithfulness to the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the answer directly addressed the question about active API keys in the Free tier with no irrelevant content, earning a perfect relevancy rating."
+        }
+      }
+    },
+    {
+      "id": "STD-05",
+      "category": "standard",
+      "expected_context_topic": "refund_policy",
+      "input": "What is the full refund window for first-time paid subscribers?",
+      "expected_output": "First-time Pro and Enterprise subscribers may request a full refund within 14 calendar days of the initial billing date, provided the account has sent fewer than 50,000 total API requests during that period.",
+      "actual_output": "The full refund window for first\u2011time paid (Pro or Enterprise) subscribers is **14 calendar days** from the initial billing date.",
+      "retrieval_context": [
+        "## Refund Policy\n\nFirst-time Pro and Enterprise subscribers may request a full refund within **14 calendar days** of the initial billing date, provided the account has sent fewer than 50,000 total API requests during that period. Refund requests must be emailed to `billing@cloudscale.example` and are limited to one refund per organization.\n\nNo prorated refunds are issued after the 14-day window or for mid-cycle downgrades; cancelled subscriptions remain active until the end of the current billing period. Mid-cycle **upgrades** take effect immediately and are charged a prorated difference for the remaining days in the billing cycle.",
+        "## Support Response Times\n\n- **Free:** Community forum access only; no guaranteed response time.\n- **Pro:** Email support (`support@cloudscale.example`) within **24 hours** on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).\n- **Enterprise:** Dedicated Slack channel and priority email, **24/7**, with a **1-hour** initial response for critical (P1) outages and **4 hours** for standard (P2/P3) inquiries."
+      ],
+      "latency_ms": 7009.53,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the sentence maps directly to node 1 in the retrieval context, covering the refund policy and request limit precisely."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank\u202f1) directly cites \u201cFirst-time Pro and Enterprise subscribers may request a full refund within **14 calendar days**\u2026,\u201d matching the query, while the second node (rank\u202f2) is irrelevant, discussing support response times, so irrelevant nodes are correctly ranked lower."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect faithfulness to the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the answer directly addressed the refund window question with no irrelevant statements."
+        }
+      }
+    }
+  ]
+}

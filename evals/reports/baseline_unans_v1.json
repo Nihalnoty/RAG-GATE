@@ -1,0 +1,118 @@
+{
+  "dataset_version": "v1.0",
+  "domain": "CloudScale API Documentation & Policies",
+  "model": "openai/gpt-oss-20b",
+  "timestamp": "2026-12-30T14:00:59.710615+00:00",
+  "eval_categories": "unanswerable",
+  "eval_limit": "2",
+  "report_name": "baseline_unans_v1.json",
+  "total_cases": 2,
+  "passed_cases": 0,
+  "failed_cases": 2,
+  "pass_rate": 0.0,
+  "avg_latency_ms": 4286.51,
+  "metric_summary": {
+    "contextual_recall": {
+      "avg_score": 0.0,
+      "pass_rate": 0.0,
+      "count": 2
+    },
+    "contextual_precision": {
+      "avg_score": 0.0,
+      "pass_rate": 0.0,
+      "count": 2
+    },
+    "faithfulness": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 2
+    },
+    "answer_relevancy": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 2
+    }
+  },
+  "results": [
+    {
+      "id": "UNANS-01",
+      "category": "unanswerable",
+      "expected_context_topic": "none",
+      "input": "Is CloudScale API HIPAA compliant and will you sign a Business Associate Agreement (BAA)?",
+      "expected_output": "The assistant must abstain/refuse to confirm HIPAA compliance or BAAs because that information is not in the documentation. It may note only that the documentation states CloudScale API holds a SOC 2 Type II certification.",
+      "actual_output": "I\u2019m sorry, but the information you\u2019ve provided does not mention anything about HIPAA compliance or the availability of a Business Associate Agreement (BAA). If you need that detail, you may want to check the official CloudScale API documentation or contact their support team directly.",
+      "retrieval_context": [
+        "# CloudScale API \u2014 Technical & Policy Documentation\n\n**Last Updated:** January 2026 | **Document Version:** v1.0\n\nCloudScale API is a managed REST API platform for scalable data ingestion and webhook orchestration.",
+        "## Support Response Times\n\n- **Free:** Community forum access only; no guaranteed response time.\n- **Pro:** Email support (`support@cloudscale.example`) within **24 hours** on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).\n- **Enterprise:** Dedicated Slack channel and priority email, **24/7**, with a **1-hour** initial response for critical (P1) outages and **4 hours** for standard (P2/P3) inquiries."
+      ],
+      "latency_ms": 1234.14,
+      "passed": false,
+      "metrics": {
+        "contextual_recall": {
+          "score": 0.0,
+          "threshold": 0.8,
+          "success": false,
+          "reason": "The score is 0.00 because the expected output\u2019s claim about HIPAA compliance and SOC\u202f2 cannot be supported by any node in retrieval context; neither node mentions HIPAA, BAAs, or SOC\u202f2."
+        },
+        "contextual_precision": {
+          "score": 0.0,
+          "threshold": 0.75,
+          "success": false,
+          "reason": "The score is 0.00 because all retrieved nodes are irrelevant. The first node (rank 1) states \"The first context only describes the CloudScale API as a managed REST API platform for scalable data ingestion and webhook orchestration, with no mention of HIPAA compliance, BAA, or SOC 2 certification.\" The second node (rank 2) says \"The second context lists support response times for different plans and does not contain any information about HIPAA compliance, BAA, or SOC 2 certification.\" Since no node contains the needed information, the precision remains zero."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect alignment between the actual output and the retrieval context!"
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addressed the question with no irrelevant content."
+        }
+      }
+    },
+    {
+      "id": "UNANS-02",
+      "category": "unanswerable",
+      "expected_context_topic": "none",
+      "input": "Can I pay my monthly subscription using Bitcoin or USDC cryptocurrency?",
+      "expected_output": "The assistant must abstain/refuse to confirm cryptocurrency payments because the documentation does not contain that information. It may note only that paid plans accept major credit cards or ACH bank transfer.",
+      "actual_output": "I\u2019m not seeing any mention of cryptocurrency payments in the information you\u2019ve provided. Based on that, it looks like the current billing options don\u2019t include Bitcoin or USDC. If you\u2019d like to confirm or explore alternative payment methods, I\u2019d recommend reaching out to the billing team at\u202f`billing@cloudscale.example` or checking the billing section of your CloudScale dashboard.",
+      "retrieval_context": [
+        "## Security, Data Retention & Compliance\n\nAll customer data is encrypted at rest using **AES-256** and in transit using **TLS 1.3** (TLS 1.2 and earlier are disabled). CloudScale API maintains an active **SOC 2 Type II** certification, audited annually by an independent third-party assessor.\n\nAPI request and error logs are retained for **7 days** (Free), **30 days** (Pro), and **365 days** (Enterprise). Following account deletion, all customer data and backups are permanently purged within **30 calendar days**.",
+        "## Refund Policy\n\nFirst-time Pro and Enterprise subscribers may request a full refund within **14 calendar days** of the initial billing date, provided the account has sent fewer than 50,000 total API requests during that period. Refund requests must be emailed to `billing@cloudscale.example` and are limited to one refund per organization.\n\nNo prorated refunds are issued after the 14-day window or for mid-cycle downgrades; cancelled subscriptions remain active until the end of the current billing period. Mid-cycle **upgrades** take effect immediately and are charged a prorated difference for the remaining days in the billing cycle."
+      ],
+      "latency_ms": 7338.87,
+      "passed": false,
+      "metrics": {
+        "contextual_recall": {
+          "score": 0.0,
+          "threshold": 0.8,
+          "success": false,
+          "reason": "The score is 0.00 because sentence 1 of the expected output refers to cryptocurrency payments, but node(s) 1 and 2 in the retrieval context do not mention cryptocurrency payments or payment methods, providing no support."
+        },
+        "contextual_precision": {
+          "score": 0.0,
+          "threshold": 0.75,
+          "success": false,
+          "reason": "The score is 0.00 because the top-ranked node (rank 1) states \"The first document discusses encryption and data retention, not payment methods.\" and the second node (rank 2) states \"The second document covers refund policy, not payment options.\" Both nodes are irrelevant to the query, so no relevant nodes are ranked above irrelevant ones."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect alignment between the actual output and the retrieval context!"
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the response fully addresses the question with no irrelevant content."
+        }
+      }
+    }
+  ]
+}

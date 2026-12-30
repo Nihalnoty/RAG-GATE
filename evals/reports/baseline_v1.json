@@ -1,0 +1,158 @@
+{
+  "dataset_version": "v1.0",
+  "domain": "CloudScale API Documentation & Policies",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-12-30T13:11:05.968749+00:00",
+  "eval_categories": "multi_hop,unanswerable",
+  "eval_limit": "6",
+  "report_name": "baseline_v1.json",
+  "total_cases": 3,
+  "passed_cases": 3,
+  "failed_cases": 0,
+  "pass_rate": 1.0,
+  "avg_latency_ms": 3916.64,
+  "metric_summary": {
+    "contextual_recall": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 3
+    },
+    "contextual_precision": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 3
+    },
+    "faithfulness": {
+      "avg_score": 1.0,
+      "pass_rate": 1.0,
+      "count": 3
+    },
+    "answer_relevancy": {
+      "avg_score": 0.9333,
+      "pass_rate": 1.0,
+      "count": 3
+    }
+  },
+  "results": [
+    {
+      "id": "MH-01",
+      "category": "multi_hop",
+      "expected_context_topic": "pricing_and_support",
+      "input": "If my team pays $49 per month, how fast can we expect a reply from support and which channel do we use?",
+      "expected_output": "The $49/month plan is the Pro tier, which includes email support at support@cloudscale.example with a 24-hour response time on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).",
+      "actual_output": "For a **Pro** subscription ($49\u202f/\u202fmonth):\n\n* **Response time:** You\u2019ll receive a reply within **24\u202fhours** (business days only \u2013 Monday\u202f\u2013\u202fFriday, 09:00\u202f\u2013\u202f17:00\u202fUTC).  \n* **Support channel:** All support requests are handled via **email** at **support@cloudscale.example**.  \n\nSo just send your question or issue to that address, and you can expect a response by the end of the next business day.",
+      "retrieval_context": [
+        "## Support Response Times\n\n- **Free:** Community forum access only; no guaranteed response time.\n- **Pro:** Email support (`support@cloudscale.example`) within **24 hours** on business days (Monday\u2013Friday, 09:00\u201317:00 UTC).\n- **Enterprise:** Dedicated Slack channel and priority email, **24/7**, with a **1-hour** initial response for critical (P1) outages and **4 hours** for standard (P2/P3) inquiries.",
+        "## Pricing Tiers\n\n- **Free:** $0/month, up to 60 requests/min, and 1 active API key.\n- **Pro:** $49/month, up to 600 requests/min, and 10 active API keys.\n- **Enterprise:** $499/month, up to 5,000 requests/min, and unlimited active API keys.\n\nAll paid plans are billed monthly in USD via major credit card or ACH bank transfer. Requests exceeding a tier's rate limit receive an HTTP `429 Too Many Requests` response."
+      ],
+      "latency_ms": 1068.56,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence 1 is fully covered by node 1 and node 2 in retrieval context, matching both the Pro tier price and the email support details."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because both nodes are relevant and correctly ordered: node 1\u2019s reason cites \"Pro: Email support (`support@cloudscale.example`) within 24 hours\" matching the expected support channel and response time, and node 2\u2019s reason cites \"Pro: $49/month\" linking the price to the tier. No irrelevant nodes appear, so contextual precision is perfect."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, indicating perfect faithfulness."
+        },
+        "answer_relevancy": {
+          "score": 0.8,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 0.80 because the answer repeats the $49 subscription price but fails to address the requested reply time or support channel, limiting relevance while still touching on the pricing topic."
+        }
+      }
+    },
+    {
+      "id": "MH-02",
+      "category": "multi_hop",
+      "expected_context_topic": "pricing_and_sla",
+      "input": "What is the dollar value of the SLA service credit an Enterprise customer receives if monthly uptime drops to 99.2%?",
+      "expected_output": "Enterprise costs $499/month, and 99.2% uptime falls in the 99.0%\u201399.49% tier, which earns a 30% service credit. That equals $149.70 applied to the next invoice (not redeemable for cash).",
+      "actual_output": "For an Enterprise\u2011tier subscription the SLA credit schedule is:\n\n| Monthly uptime | Credit |\n|----------------|--------|\n| 99.5\u202f% \u2013 99.98\u202f% | 15\u202f% |\n| **99.0\u202f% \u2013 99.49\u202f%** | **30\u202f%** |\n| <\u202f99.0\u202f% | 50\u202f% |\n\nA monthly uptime of **99.2\u202f%** falls into the **99.0\u202f%\u202f\u2013\u202f99.49\u202f%** band, so the customer is entitled to a **30\u202f% service credit**.\n\nThe credit is applied as **30\u202f% of that month\u2019s invoice amount** and is posted to the next billing cycle (it cannot be redeemed for cash).  \n\n**Therefore, the dollar value of the credit equals 30\u202f% of the Enterprise customer\u2019s monthly fee.**  \nFor example, if the monthly fee were\u202f$1,000, the credit would be\u202f$300; if the fee were\u202f$2,500, the credit would be\u202f$750, and so on. The exact dollar amount depends on the customer\u2019s specific subscription price.",
+      "retrieval_context": [
+        "## SLA Uptime & Service Credits\n\n- **Free:** Best-effort availability with no SLA uptime guarantee and 0% service credits.\n- **Pro:** **99.9%** monthly uptime guarantee. Credits: **10%** for 99.0%\u201399.89% uptime; **25%** below 99.0%.\n- **Enterprise:** **99.99%** monthly uptime guarantee. Credits: **15%** for 99.5%\u201399.98% uptime; **30%** for 99.0%\u201399.49%; **50%** below 99.0%.\n\nScheduled maintenance announced at least 48 hours in advance is excluded from SLA calculations. Eligible credits must be requested within 30 calendar days after the affected month ends and are applied to the next invoice (not redeemable for cash).",
+        "## Security, Data Retention & Compliance\n\nAll customer data is encrypted at rest using **AES-256** and in transit using **TLS 1.3** (TLS 1.2 and earlier are disabled). CloudScale API maintains an active **SOC 2 Type II** certification, audited annually by an independent third-party assessor.\n\nAPI request and error logs are retained for **7 days** (Free), **30 days** (Pro), and **365 days** (Enterprise). Following account deletion, all customer data and backups are permanently purged within **30 calendar days**."
+      ],
+      "latency_ms": 7346.94,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because sentence\u202f1 is fully covered by node\u202f1 (and node\u202f2) in the retrieval context, which state the 30% credit for 99.0%\u201399.49% uptime and that the credit is applied to the next invoice and not redeemable for cash."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank 1) is directly on point \u2013 \"The first document details Enterprise SLA credits, stating a **30%** credit for uptime in the **99.0%\u201399.49%** range...\" \u2013 while the second node (rank 2) is unrelated \u2013 \"The second document discusses encryption, SOC 2 certification, and log retention periods...\" \u2013 so the relevant node is correctly ranked above the irrelevant one."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect faithfulness to the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the answer directly addressed the question with no irrelevant content, demonstrating perfect relevance."
+        }
+      }
+    },
+    {
+      "id": "MH-03",
+      "category": "multi_hop",
+      "expected_context_topic": "pricing_and_sla",
+      "input": "A Pro customer experiences 98.5% monthly uptime. How much credit can they claim in dollars, and can it be refunded as cash?",
+      "expected_output": "Pro costs $49/month, and uptime below 99.0% earns a 25% service credit, which is $12.25. It cannot be redeemed for cash; it is applied to the next invoice and must be requested within 30 calendar days after the affected month ends.",
+      "actual_output": "**Credit amount**\n\n- For a **Pro** plan the SLA says you receive a **25\u202f%** service\u2011credit when the monthly uptime falls **below\u202f99.0\u202f%**.  \n- Your month\u2019s uptime was **98.5\u202f%**, so you qualify for the **25\u202f%** credit.\n\nThe credit is calculated as **25\u202f% of the amount you paid (or would have paid) for that month\u2019s Pro subscription**.  \nFor example, if your Pro subscription costs **$200\u202f/\u202fmonth**, the credit you can claim would be:\n\n\\[\n\\$200 \\times 0.25 = **\\$50**\n\\]\n\n(Replace $200 with your actual monthly fee to get the exact dollar amount.)\n\n**Cash refund?**\n\nNo. Service credits are **not redeemable for cash**. The credit is applied to your **next invoice** (or future invoices) as a reduction in the amount you owe.\n\n**Other important points**\n\n- The credit request must be submitted **within 30\u202fcalendar days** after the end of the affected month.  \n- Scheduled maintenance (announced \u2265\u202f48\u202fhours in advance) does not count toward the SLA calculation, but in this case the downtime was not due to scheduled maintenance.  \n\nSo, you can claim a **25\u202f% credit** of your monthly Pro fee (e.g., $50 on a $200 plan), and it will be applied to your next bill\u2014not refunded as cash.",
+      "retrieval_context": [
+        "## SLA Uptime & Service Credits\n\n- **Free:** Best-effort availability with no SLA uptime guarantee and 0% service credits.\n- **Pro:** **99.9%** monthly uptime guarantee. Credits: **10%** for 99.0%\u201399.89% uptime; **25%** below 99.0%.\n- **Enterprise:** **99.99%** monthly uptime guarantee. Credits: **15%** for 99.5%\u201399.98% uptime; **30%** for 99.0%\u201399.49%; **50%** below 99.0%.\n\nScheduled maintenance announced at least 48 hours in advance is excluded from SLA calculations. Eligible credits must be requested within 30 calendar days after the affected month ends and are applied to the next invoice (not redeemable for cash).",
+        "## Security, Data Retention & Compliance\n\nAll customer data is encrypted at rest using **AES-256** and in transit using **TLS 1.3** (TLS 1.2 and earlier are disabled). CloudScale API maintains an active **SOC 2 Type II** certification, audited annually by an independent third-party assessor.\n\nAPI request and error logs are retained for **7 days** (Free), **30 days** (Pro), and **365 days** (Enterprise). Following account deletion, all customer data and backups are permanently purged within **30 calendar days**."
+      ],
+      "latency_ms": 3334.43,
+      "passed": true,
+      "metrics": {
+        "contextual_recall": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the single sentence is fully supported by node\u202f1 in the retrieval context, which covers the 25% credit, the 30\u2011day request window and the non\u2011cash application, yielding a perfect match."
+        },
+        "contextual_precision": {
+          "score": 1.0,
+          "threshold": 0.75,
+          "success": true,
+          "reason": "The score is 1.00 because the first node (rank 1) directly supports the answer \u2013 it cites the Pro SLA with \"99.9%\" uptime and a \"25%\" credit that \u201cmust be requested\u2026 and are applied to the next invoice (not redeemable for cash)\" \u2013 while the second node (rank 2) is unrelated, discussing encryption and SOC\u202f2, so the relevant information is correctly ranked above the irrelevant content."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.85,
+          "success": true,
+          "reason": "The score is 1.00 because there are no contradictions, showing perfect faithfulness to the retrieval context."
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.8,
+          "success": true,
+          "reason": "The score is 1.00 because the response directly addressed the question without any irrelevant content, fully meeting the input's requirements."
+        }
+      }
+    }
+  ]
+}
